@@ -1,0 +1,1404 @@
+<!DOCTYPE html>
+<html lang="fr" dir="ltr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MNL Textiles - Home fabric & Soft Living</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: #ffd6e8;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* الهيدر المحسن */
+        header {
+            background-color: #ffd8eb;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+        }
+
+        header .container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            height: 80px;
+        }
+
+        .logo h1 {
+            font-size: 32px;
+            color: #2c3e50;
+            font-weight: 700;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            letter-spacing: 1px;
+        }
+
+        .logo span {
+            color: #ff42d6;
+            font-weight: 600;
+            background: linear-gradient(45deg, #e74c3c, #ff69b4);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .logo .textile {
+            font-size: 16px;
+            display: block;
+            color: #ff69b4;
+            letter-spacing: 1px;
+            font-weight: 500;
+            margin-top: 5px;
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 30px;
+        }
+
+        nav ul li a {
+            text-decoration: none;
+            color: #ff0c7d;
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+
+        nav ul li a:hover {
+            color: #feadd6;
+        }
+
+        .cart-icon {
+            position: relative;
+            cursor: pointer;
+        }
+
+        .cart-icon i {
+            font-size: 24px;
+            color: #2c3e50;
+        }
+
+        .cart-count {
+            position: absolute;
+            top: -10px;
+            right: -10px;
+            background-color: #ff7bbd;
+            color: white;
+            border-radius: 50%;
+            padding: 2px 8px;
+            font-size: 14px;
+            font-weight: bold;
+        }
+
+        /* القسم الرئيسي */
+        .hero {
+            background: linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.6)), url('https://i.ibb.co/B5fr9mc1/MNL.png');
+            background-size: cover;
+            background-position: center;
+            color: white;
+            padding: 200px 0 150px;
+            text-align: center;
+            margin-top: 80px;
+        }
+
+        .hero h2 {
+            font-size: 56px;
+            margin-bottom: 20px;
+            animation: fadeInUp 1s ease;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+
+        .hero p {
+            font-size: 24px;
+            margin-bottom: 30px;
+            opacity: 0.95;
+            animation: fadeInUp 1s ease 0.2s;
+            text-shadow: 1px 1px 2px rgba(0,0,0,0.3);
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 15px 40px;
+            background-color: #ff55bb;
+            color: white;
+            text-decoration: none;
+            border-radius: 50px;
+            font-weight: bold;
+            transition: transform 0.3s, box-shadow 0.3s;
+            border: none;
+            cursor: pointer;
+            font-size: 16px;
+        }
+
+        .btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 20px rgba(0,0,0,0.2);
+        }
+
+        /* إشعار الحد الأدنى */
+        .min-order-notice {
+            background-color: #fff3cd;
+            border: 1px solid #ffeeba;
+            color: #856404;
+            padding: 15px;
+            border-radius: 10px;
+            margin-bottom: 30px;
+            text-align: center;
+            font-size: 18px;
+            font-weight: bold;
+        }
+
+        .min-order-notice i {
+            color: #ff81e4;
+            margin-left: 10px;
+        }
+
+        /* الفئات */
+        .categories {
+            padding: 60px 0;
+            background-color: white;
+        }
+
+        .categories-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+            margin-top: 30px;
+        }
+
+        .category-card {
+            text-align: center;
+            padding: 30px 20px;
+            background-color: #f8f9fa;
+            border-radius: 10px;
+            transition: transform 0.3s;
+            cursor: pointer;
+        }
+
+        .category-card:hover {
+            transform: translateY(-5px);
+            background-color: #ff5acd;
+            color: white;
+        }
+
+        .category-card i {
+            font-size: 40px;
+            color: #ff70ba;
+            margin-bottom: 15px;
+        }
+
+        .category-card:hover i {
+            color: white;
+        }
+
+        .category-card h3 {
+            font-size: 18px;
+            color: #2c3e50;
+        }
+
+        .category-card:hover h3 {
+            color: white;
+        }
+
+        /* قسم المنتجات */
+        .products {
+            padding: 80px 0;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 36px;
+            margin-bottom: 20px;
+            color: #2c3e50;
+            position: relative;
+        }
+
+        .section-subtitle {
+            text-align: center;
+            color: #7f8c8d;
+            margin-bottom: 20px;
+            font-size: 18px;
+        }
+
+        .section-title:after {
+            content: '';
+            display: block;
+            width: 80px;
+            height: 4px;
+            background: #ea0088;
+            margin: 15px auto 0;
+        }
+
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 30px;
+        }
+
+        .product-card {
+            background: white;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+
+        .product-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(0,0,0,0.15);
+        }
+
+        .product-image {
+            width: 100%;
+            height: 280px;
+            object-fit: cover;
+        }
+
+        .product-info {
+            padding: 20px;
+        }
+
+        .product-category {
+            color: #fb00ab;
+            font-size: 14px;
+            margin-bottom: 5px;
+            text-transform: uppercase;
+        }
+
+        .product-title {
+            font-size: 18px;
+            margin-bottom: 10px;
+            color: #2c3e50;
+            font-weight: bold;
+        }
+
+        .product-price {
+            font-size: 20px;
+            color: #ff3fc5;
+            font-weight: bold;
+            margin-bottom: 10px;
+        }
+
+        .min-order-info {
+            font-size: 14px;
+            color: #27ae60;
+            margin-bottom: 15px;
+            background-color: #e8f8f5;
+            padding: 5px 10px;
+            border-radius: 5px;
+            display: inline-block;
+        }
+
+        .product-actions {
+            display: flex;
+            gap: 10px;
+        }
+
+        .add-to-cart {
+            flex: 1;
+            padding: 12px;
+            background-color: #e74c3c;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: background-color 0.3s;
+        }
+
+        .add-to-cart:hover {
+            background-color: #c0392b;
+        }
+
+        .view-details {
+            padding: 12px 20px;
+            background-color: #ecf0f1;
+            color: #2c3e50;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: background-color 0.3s;
+        }
+
+        .view-details:hover {
+            background-color: #bdc3c7;
+        }
+
+        /* سلة التسوق */
+        .cart-sidebar {
+            position: fixed;
+            top: 0;
+            left: -400px;
+            width: 400px;
+            height: 100vh;
+            background: white;
+            box-shadow: -2px 0 10px rgba(0,0,0,0.1);
+            transition: left 0.3s ease;
+            z-index: 2000;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .cart-sidebar.active {
+            left: 0;
+        }
+
+        .cart-header {
+            padding: 20px;
+            border-bottom: 2px solid #ecf0f1;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background-color: #2c3e50;
+            color: white;
+        }
+
+        .cart-header h3 {
+            color: white;
+            font-size: 24px;
+        }
+
+        .close-cart {
+            font-size: 24px;
+            cursor: pointer;
+            color: white;
+            transition: color 0.3s;
+        }
+
+        .close-cart:hover {
+            color: #e74c3c;
+        }
+
+        .cart-items {
+            flex: 1;
+            overflow-y: auto;
+            padding: 20px;
+        }
+
+        .cart-item {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            padding: 15px 0;
+            border-bottom: 1px solid #ecf0f1;
+        }
+
+        .cart-item-image {
+            width: 80px;
+            height: 80px;
+            object-fit: cover;
+            border-radius: 10px;
+        }
+
+        .cart-item-info {
+            flex: 1;
+        }
+
+        .cart-item-title {
+            font-weight: bold;
+            color: #2c3e50;
+            margin-bottom: 5px;
+        }
+
+        .cart-item-price {
+            color: #e74c3c;
+            font-weight: bold;
+        }
+
+        .cart-item-quantity {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-top: 5px;
+        }
+
+        .quantity-btn {
+            background: #ecf0f1;
+            border: none;
+            width: 25px;
+            height: 25px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-weight: bold;
+        }
+
+        .min-order-warning {
+            font-size: 12px;
+            color: #e67e22;
+            margin-top: 5px;
+        }
+
+        .remove-item {
+            color: #e74c3c;
+            cursor: pointer;
+            font-size: 18px;
+        }
+
+        .cart-footer {
+            padding: 20px;
+            border-top: 2px solid #ecf0f1;
+        }
+
+        .cart-total {
+            display: flex;
+            justify-content: space-between;
+            font-size: 20px;
+            font-weight: bold;
+            margin-bottom: 20px;
+            color: #2c3e50;
+        }
+
+        .checkout-btn {
+            width: 100%;
+            padding: 15px;
+            font-size: 18px;
+        }
+
+        .checkout-btn:disabled {
+            background-color: #95a5a6;
+            cursor: not-allowed;
+        }
+
+        /* نافذة إتمام الطلب */
+        .checkout-modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0,0,0,0.5);
+            z-index: 3000;
+            justify-content: center;
+            align-items: center;
+            overflow-y: auto;
+            padding: 20px;
+        }
+
+        .checkout-modal.active {
+            display: flex;
+        }
+
+        .checkout-content {
+            background: white;
+            width: 90%;
+            max-width: 600px;
+            border-radius: 15px;
+            overflow: hidden;
+            position: relative;
+            max-height: 90vh;
+            overflow-y: auto;
+        }
+
+        .checkout-header {
+            padding: 20px;
+            border-bottom: 2px solid #ecf0f1;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background-color: #2c3e50;
+            color: white;
+        }
+
+        .checkout-header h3 {
+            font-size: 24px;
+        }
+
+        .close-checkout {
+            font-size: 24px;
+            cursor: pointer;
+            color: white;
+            transition: color 0.3s;
+        }
+
+        .close-checkout:hover {
+            color: #e74c3c;
+        }
+
+        .checkout-body {
+            padding: 30px;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: bold;
+            color: #2c3e50;
+            font-size: 16px;
+        }
+
+        .form-group label i {
+            color: #e74c3c;
+            margin-left: 10px;
+            width: 20px;
+        }
+
+        .form-group input,
+        .form-group select {
+            width: 100%;
+            padding: 12px;
+            border: 2px solid #ecf0f1;
+            border-radius: 8px;
+            font-size: 16px;
+            transition: border-color 0.3s;
+        }
+
+        .form-group input:focus,
+        .form-group select:focus {
+            outline: none;
+            border-color: #e74c3c;
+        }
+
+        /* خيارات التوصيل */
+        .delivery-options {
+            display: flex;
+            gap: 20px;
+            margin-top: 10px;
+            flex-wrap: wrap;
+        }
+
+        .delivery-option {
+            flex: 1;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            cursor: pointer;
+            padding: 15px 20px;
+            border: 2px solid #ecf0f1;
+            border-radius: 50px;
+            transition: all 0.3s;
+            background: white;
+        }
+
+        .delivery-option:hover {
+            border-color: #e74c3c;
+            background-color: #fef5f4;
+        }
+
+        .delivery-option input[type="radio"] {
+            width: 18px;
+            height: 18px;
+            cursor: pointer;
+            accent-color: #e74c3c;
+        }
+
+        .delivery-option span {
+            font-size: 16px;
+            color: #2c3e50;
+            font-weight: 500;
+        }
+
+        .delivery-option i {
+            color: #e74c3c;
+            font-size: 20px;
+        }
+
+        .order-summary {
+            background-color: #f8f9fa;
+            padding: 20px;
+            border-radius: 10px;
+            margin: 20px 0;
+        }
+
+        .order-summary h4 {
+            color: #2c3e50;
+            margin-bottom: 15px;
+            font-size: 18px;
+        }
+
+        .summary-item {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 10px;
+            color: #7f8c8d;
+        }
+
+        .summary-total {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 15px;
+            padding-top: 15px;
+            border-top: 2px solid #ecf0f1;
+            font-weight: bold;
+            font-size: 18px;
+            color: #2c3e50;
+        }
+
+        .submit-order {
+            width: 100%;
+            padding: 15px;
+            background-color: #27ae60;
+            color: white;
+            border: none;
+            border-radius: 10px;
+            font-size: 18px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: background-color 0.3s;
+        }
+
+        .submit-order:hover {
+            background-color: #219a52;
+        }
+
+        .submit-order i {
+            margin-left: 10px;
+        }
+
+        /* الفوتر */
+        footer {
+            background-color: #2c3e50;
+            color: white;
+            padding: 50px 0 20px;
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+            margin-bottom: 30px;
+        }
+
+        .footer-section h3 {
+            margin-bottom: 20px;
+            font-size: 20px;
+        }
+
+        .footer-section p {
+            color: #bdc3c7;
+            line-height: 1.6;
+        }
+
+        .social-links {
+            display: flex;
+            gap: 15px;
+            margin-top: 20px;
+        }
+
+        .social-links a {
+            color: white;
+            font-size: 24px;
+            transition: color 0.3s;
+        }
+
+        .social-links a:hover {
+            color: #e74c3c;
+        }
+
+        .footer-bottom {
+            text-align: center;
+            padding-top: 20px;
+            border-top: 1px solid #34495e;
+            color: #bdc3c7;
+        }
+
+        @media (max-width: 768px) {
+            nav ul {
+                display: none;
+            }
+            
+            .cart-sidebar {
+                width: 100%;
+            }
+            
+            .hero h2 {
+                font-size: 36px;
+            }
+            
+            .hero p {
+                font-size: 18px;
+            }
+
+            .delivery-options {
+                flex-direction: column;
+                gap: 15px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- En-tête -->
+    <header>
+        <div class="container">
+            <div class="logo">
+                <h1>MNL <span>Textiles</span></h1>
+                <span class="textile">Home fabric & Soft Living</span>
+            </div>
+            <nav>
+                <ul>
+                    <li><a href="#home">Accueil</a></li>
+                    <li><a href="#products">Produits</a></li>
+                    <li><a href="#categories">Catégories</a></li>
+                    <li><a href="#about">À propos</a></li>
+                    <li><a href="#contact">Contact</a></li>
+                </ul>
+            </nav>
+            <div class="cart-icon" onclick="toggleCart()">
+                <i class="fas fa-shopping-cart"></i>
+                <span class="cart-count" id="cart-count">0</span>
+            </div>
+        </div>
+    </header>
+
+    <!-- Section principale -->
+    <section class="hero" id="home">
+        <div class="container">
+            <div class="hero-content">
+                <h2>MNL Textiles</h2>
+                <p>Home fabric & Soft Living</p>
+                <a href="#products" class="btn">Acheter maintenant</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Catégories -->
+    <section class="categories" id="categories">
+        <div class="container">
+            <h2 class="section-title">Catégories</h2>
+            <p class="section-subtitle">Parcourir par catégorie</p>
+            <div class="categories-grid">
+                <div class="category-card" onclick="filterByCategory('مفروشات')">
+                    <i class="fas fa-couch"></i>
+                    <h3>Ameublement</h3>
+                </div>
+                <div class="category-card" onclick="filterByCategory('اكسسوارات')">
+                    <i class="fas fa-gem"></i>
+                    <h3>Accessoires</h3>
+                </div>
+                <div class="category-card" onclick="filterByCategory('تشكيلات')">
+                    <i class="fas fa-palette"></i>
+                    <h3>Collections</h3>
+                </div>
+                <div class="category-card" onclick="filterByCategory('قطن')">
+                    <i class="fas fa-tshirt"></i>
+                    <h3>Tissus coton</h3>
+                </div>
+                <div class="category-card" onclick="filterByCategory('حرير')">
+                    <i class="fas fa-fan"></i>
+                    <h3>Tissus soie</h3>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Section produits -->
+    <section class="products" id="products">
+        <div class="container">
+            <h2 class="section-title">Nos produits</h2>
+            <p class="section-subtitle">Large sélection de produits de qualité</p>
+            
+            <!-- Avis de quantité minimale -->
+            <div class="min-order-notice">
+                <i class="fas fa-info-circle"></i>
+                Commande minimum: 10 pièces par produit - Prix: 200 DZD par pièce
+            </div>
+            
+            <div class="products-grid" id="products-grid">
+                <!-- Les produits seront ajoutés ici via JavaScript -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Section À propos -->
+    <section class="products" id="about" style="background-color: #f8f9fa;">
+        <div class="container">
+            <h2 class="section-title">À propos de nous</h2>
+            <p class="section-subtitle">MNL Textiles - Votre partenaire de confiance</p>
+            <div style="text-align: center; max-width: 800px; margin: 0 auto;">
+                <p style="font-size: 18px; line-height: 1.8; color: #7f8c8d; margin-bottom: 30px;">
+                    Chez MNL Textiles, nous sommes fiers d'offrir les meilleurs produits pour la maison provenant des meilleures sources mondiales. 
+                    Nous proposons une large gamme adaptée à tous les goûts et besoins, avec les meilleurs prix sur le marché algérien.
+                </p>
+                <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; margin-top: 40px;">
+                    <div>
+                        <i class="fas fa-check-circle" style="color: #e74c3c; font-size: 40px; margin-bottom: 15px;"></i>
+                        <h3>Haute qualité</h3>
+                    </div>
+                    <div>
+                        <i class="fas fa-truck" style="color: #e74c3c; font-size: 40px; margin-bottom: 15px;"></i>
+                        <h3>Livraison rapide</h3>
+                    </div>
+                    <div>
+                        <i class="fas fa-headset" style="color: #e74c3c; font-size: 40px; margin-bottom: 15px;"></i>
+                        <h3>Support technique</h3>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Section Contact -->
+    <section class="products" id="contact">
+        <div class="container">
+            <h2 class="section-title">Contactez-nous</h2>
+            <p class="section-subtitle">Nous sommes là pour vous aider</p>
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 30px;">
+                <div style="text-align: center; padding: 30px; background: white; border-radius: 10px; box-shadow: 0 5px 15px rgba(0,0,0,0.1);">
+                    <i class="fas fa-phone" style="font-size: 40px; color: #e74c3c; margin-bottom: 20px;"></i>
+                    <h3 style="margin-bottom: 10px;">Téléphone</h3>
+                    <p style="color: #7f8c8d;">+213 556 191 009</p>
+                </div>
+                <div style="text-align: center; padding: 30px; background: white; border-radius: 10px; box-shadow: 0 5px 15px rgba(0,0,0,0.1);">
+                    <i class="fas fa-envelope" style="font-size: 40px; color: #e74c3c; margin-bottom: 20px;"></i>
+                    <h3 style="margin-bottom: 10px;">Email</h3>
+                    <p style="color: #7f8c8d;">arm42759@gmail.com</p>
+                </div>
+                <div style="text-align: center; padding: 30px; background: white; border-radius: 10px; box-shadow: 0 5px 15px rgba(0,0,0,0.1);">
+                    <i class="fas fa-map-marker-alt" style="font-size: 40px; color: #e74c3c; margin-bottom: 20px;"></i>
+                    <h3 style="margin-bottom: 10px;">Adresse</h3>
+                    <p style="color: #7f8c8d;">Algérie</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Panier -->
+    <div class="cart-sidebar" id="cart-sidebar">
+        <div class="cart-header">
+            <h3>Panier</h3>
+            <i class="fas fa-times close-cart" onclick="toggleCart()"></i>
+        </div>
+        <div class="cart-items" id="cart-items">
+            <!-- Les articles du panier seront ajoutés ici -->
+        </div>
+        <div class="cart-footer">
+            <div class="cart-total">
+                <span>Total:</span>
+                <span id="cart-total">0 DZD</span>
+            </div>
+            <button class="btn checkout-btn" id="checkout-btn" onclick="openCheckoutModal()">Commander</button>
+        </div>
+    </div>
+
+    <!-- Modal des détails du produit -->
+    <div class="modal" id="product-modal">
+        <div class="modal-content">
+            <span class="close-modal" onclick="closeModal()">&times;</span>
+            <div class="modal-body" id="modal-body">
+                <!-- Détails du produit seront ajoutés ici -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal de commande -->
+    <div class="checkout-modal" id="checkout-modal">
+        <div class="checkout-content">
+            <div class="checkout-header">
+                <h3><i class="fas fa-shopping-bag"></i> Finaliser la commande</h3>
+                <i class="fas fa-times close-checkout" onclick="closeCheckoutModal()"></i>
+            </div>
+            <div class="checkout-body">
+                <form id="checkout-form" onsubmit="submitOrder(event)">
+                    <!-- Nom et prénom -->
+                    <div class="form-group">
+                        <label><i class="fas fa-user"></i> Nom et prénom</label>
+                        <input type="text" id="fullname" placeholder="Veuillez entrer votre nom" required>
+                    </div>
+
+                    <!-- Numéro de téléphone -->
+                    <div class="form-group">
+                        <label><i class="fas fa-phone"></i> Numéro de téléphone</label>
+                        <input type="tel" id="phone" placeholder="Veuillez entrer votre numéro" required>
+                    </div>
+
+                    <!-- Email -->
+                    <div class="form-group">
+                        <label><i class="fas fa-envelope"></i> Email</label>
+                        <input type="email" id="email" placeholder="Veuillez entrer votre email" required>
+                    </div>
+
+                    <!-- Wilaya -->
+                    <div class="form-group">
+                        <label><i class="fas fa-map-marker-alt"></i> Wilaya</label>
+                        <select id="wilaya" required onchange="updateBaladias()">
+                            <option value="">Choisir wilaya</option>
+                        </select>
+                    </div>
+
+                    <!-- Baladia -->
+                    <div class="form-group">
+                        <label><i class="fas fa-city"></i> Baladia</label>
+                        <select id="baladia" required>
+                            <option value="">Choisir baladia</option>
+                        </select>
+                    </div>
+
+                    <!-- Adresse détaillée -->
+                    <div class="form-group">
+                        <label><i class="fas fa-address-card"></i> Adresse détaillée</label>
+                        <input type="text" id="address" placeholder="Adresse complète (rue, quartier, numéro)" required>
+                    </div>
+
+                    <!-- Options de livraison -->
+                    <div class="form-group">
+                        <label><i class="fas fa-truck"></i> Mode de livraison</label>
+                        <div class="delivery-options">
+                            <label class="delivery-option">
+                                <input type="radio" name="delivery" value="home" checked>
+                                <i class="fas fa-home"></i>
+                                <span>Livraison à domicile</span>
+                            </label>
+                            <label class="delivery-option">
+                                <input type="radio" name="delivery" value="office">
+                                <i class="fas fa-building"></i>
+                                <span>Livraison au bureau</span>
+                            </label>
+                        </div>
+                    </div>
+
+                    <!-- Résumé de la commande -->
+                    <div class="order-summary">
+                        <h4>Résumé de la commande</h4>
+                        <div id="order-items-summary">
+                            <!-- Les articles seront ajoutés ici -->
+                        </div>
+                        <div class="summary-total">
+                            <span>Total final:</span>
+                            <span id="final-total">0 DZD</span>
+                        </div>
+                    </div>
+
+                    <!-- Bouton d'envoi -->
+                    <button type="submit" class="submit-order">
+                        <i class="fas fa-check-circle"></i> Confirmer et envoyer
+                    </button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>MNL Textiles</h3>
+                    <p>Home fabric & Soft Living</p>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-facebook"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-whatsapp"></i></a>
+                    </div>
+                </div>
+                <div class="footer-section">
+                    <h3>Liens rapides</h3>
+                    <ul style="list-style: none;">
+                        <li style="margin-bottom: 10px;"><a href="#home" style="color: #bdc3c7; text-decoration: none;">Accueil</a></li>
+                        <li style="margin-bottom: 10px;"><a href="#products" style="color: #bdc3c7; text-decoration: none;">Produits</a></li>
+                        <li style="margin-bottom: 10px;"><a href="#categories" style="color: #bdc3c7; text-decoration: none;">Catégories</a></li>
+                        <li style="margin-bottom: 10px;"><a href="#about" style="color: #bdc3c7; text-decoration: none;">À propos</a></li>
+                        <li style="margin-bottom: 10px;"><a href="#contact" style="color: #bdc3c7; text-decoration: none;">Contact</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h3>Horaires</h3>
+                    <p style="color: #bdc3c7;">Samedi - Jeudi: 9h - 22h</p>
+                    <p style="color: #bdc3c7;">Vendredi: Fermé</p>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2024 MNL Textiles - Home fabric & Soft Living</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Liste des produits - tous en arabe avec la catégorie "مفروشات"
+        const products = [
+            {
+                id: 1,
+                title: "سجادة صلاة - تصميم 1",
+                price: 200,
+                image: "https://i.ibb.co/Z61GFhty/IMG-2688.jpg",
+                category: "مفروشات",
+                description: "سجادة صلاة فاخرة، ناعمة ومريحة"
+            },
+            {
+                id: 2,
+                title: "سجادة صلاة - تصميم 2",
+                price: 200,
+                image: "https://i.ibb.co/sdFK1cZG/IMG-2683.jpg",
+                category: "مفروشات",
+                description: "سجادة صلاة حريرية فاخرة، ناعمة ولامعة"
+            },
+            {
+                id: 3,
+                title: "سجادة صلاة - تصميم 3",
+                price: 200,
+                image: "https://i.ibb.co/1YRcwSQc/IMG-2685.jpg",
+                category: "مفروشات",
+                description: "سجادة صلاة صوفية عالية الجودة، دافئة وناعمة"
+            },
+            {
+                id: 4,
+                title: "سجادة صلاة - تصميم 4",
+                price: 200,
+                image: "https://i.ibb.co/4Zkqhkn5/IMG-2682.jpg",
+                category: "مفروشات",
+                description: "سجادة صلاة كتانية طبيعية مثالية"
+            },
+            {
+                id: 5,
+                title: "سجادة صلاة - تصميم 5",
+                price: 200,
+                image: "https://i.ibb.co/gZGnL80k/IMG-2679.jpg",
+                category: "مفروشات",
+                description: "سجادة صلاة ساتان فاخرة بلمسة ناعمة"
+            },
+            {
+                id: 6,
+                title: "سجادة صلاة - تصميم 6",
+                price: 200,
+                image: "https://i.ibb.co/sdWZm5tB/IMG-2680.jpg",
+                category: "مفروشات",
+                description: "سجادة صلاة قطنية متينة وعالية الجودة"
+            },
+            {
+                id: 7,
+                title: "سجادة صلاة - تصميم 7",
+                price: 200,
+                image: "https://i.ibb.co/WNWFxZdD/IMG-2686.jpg",
+                category: "مفروشات",
+                description: "سجادة صلاة مخملية فاخرة بجودة عالية"
+            },
+            {
+                id: 8,
+                title: "سجادة صلاة - تصميم 8",
+                price: 200,
+                image: "https://i.ibb.co/MxjWszfV/IMG-2689.jpg",
+                category: "مفروشات",
+                description: "سجادة صلاة حريرية شفافة وناعمة"
+            },
+            {
+                id: 9,
+                title: "سجادة صلاة - تصميم 9",
+                price: 200,
+                image: "https://i.ibb.co/39q1YgWZ/IMG-2694.jpg",
+                category: "مفروشات",
+                description: "سجادة صلاة كتانية طبيعية فاخرة"
+            },
+            {
+                id: 10,
+                title: "سجادة صلاة - تصميم 10",
+                price: 200,
+                image: "https://i.ibb.co/Pzchpq4r/IMG-2692.jpg",
+                category: "مفروشات",
+                description: "سجادة صلاة ساتان فاخرة بجودة ممتازة"
+            }
+        ];
+
+        // Liste des wilayas (58 wilayas)
+        const wilayas = [
+            "Adrar", "Chlef", "Laghouat", "Oum El Bouaghi", "Batna", "Béjaïa", "Biskra", "Béchar", "Blida", "Bouira",
+            "Tamanrasset", "Tébessa", "Tlemcen", "Tiaret", "Tizi Ouzou", "Alger", "Djelfa", "Jijel", "Sétif", "Saïda",
+            "Skikda", "Sidi Bel Abbès", "Annaba", "Guelma", "Constantine", "Médéa", "Mostaganem", "M'Sila", "Mascara", "Ouargla",
+            "Oran", "El Bayadh", "Illizi", "Bordj Bou Arreridj", "Boumerdès", "El Tarf", "Tindouf", "Tissemsilt", "El Oued", "Khenchela",
+            "Souk Ahras", "Tipaza", "Mila", "Aïn Defla", "Naâma", "Aïn Témouchent", "Ghardaïa", "Relizane", "El M'Ghair",
+            "El Menia", "Ouled Djellal", "Bordj Badji Mokhtar", "Béni Abbès", "Timimoun", "Touggourt", "Djanet", "Aïn Salah", "Aïn Guezzam"
+        ];
+
+        // Baladias par wilaya
+        const baladiasData = {
+            "Alger": ["Alger Centre", "Sidi M'hamed", "Bab El Oued", "Bouzareah", "Hussein Dey", "Baraki", "Dar El Beida", "Bab Ezzouar"],
+            "Oran": ["Oran", "Es Senia", "Bir El Djir", "Gdyel", "El Ançor", "El Kerma"],
+            "Constantine": ["Constantine", "El Khroub", "Hamma Bouziane", "Ibn Badis", "Zighoud Youcef"],
+            "Annaba": ["Annaba", "El Bouni", "El Hadjar", "Berrahal"],
+            "Sétif": ["Sétif", "El Eulma", "Aïn Arnat", "Béni Aziz"],
+            "Béjaïa": ["Béjaïa", "Akbou", "Amizour", "Kherrata"],
+            "Tizi Ouzou": ["Tizi Ouzou", "Azazga", "Ouaguenoun", "Draâ Ben Khedda"],
+            "Blida": ["Blida", "Boufarik", "Bouinan", "Larbaâ"],
+            "Tipaza": ["Tipaza", "Cherchell", "Kolea", "Hadjout"],
+            "Boumerdès": ["Boumerdès", "Boudouaou", "Isser", "Dellis"]
+        };
+
+        // Ajouter des données de base pour toutes les wilayas
+        wilayas.forEach(w => {
+            if (!baladiasData[w]) {
+                baladiasData[w] = [w + " Centre", w + " Ville", w + " Village"];
+            }
+        });
+
+        // Variables du panier
+        let cart = [];
+        const MIN_ORDER = 10;
+        const cartSidebar = document.getElementById('cart-sidebar');
+        const cartItems = document.getElementById('cart-items');
+        const cartTotal = document.getElementById('cart-total');
+        const cartCount = document.getElementById('cart-count');
+        const productsGrid = document.getElementById('products-grid');
+        const modal = document.getElementById('product-modal');
+        const modalBody = document.getElementById('modal-body');
+        const checkoutBtn = document.getElementById('checkout-btn');
+        const checkoutModal = document.getElementById('checkout-modal');
+
+        // Informations du magasin
+        const STORE_INFO = {
+            email: "arm42759@gmail.com",
+            whatsapp: "213556191009"
+        };
+
+        // Afficher les produits
+        function displayProducts(filterCategory = 'all') {
+            let filteredProducts = products;
+            if (filterCategory !== 'all') {
+                filteredProducts = products.filter(p => p.category === filterCategory);
+            }
+            
+            productsGrid.innerHTML = filteredProducts.map(product => `
+                <div class="product-card">
+                    <img src="${product.image}" alt="${product.title}" class="product-image">
+                    <div class="product-info">
+                        <div class="product-category">${product.category}</div>
+                        <h3 class="product-title">${product.title}</h3>
+                        <div class="product-price">${product.price} DZD</div>
+                        <div class="min-order-info">
+                            <i class="fas fa-info-circle"></i> Minimum: 10 pièces
+                        </div>
+                        <div class="product-actions">
+                            <button class="add-to-cart" onclick="addToCart(${product.id})">
+                                <i class="fas fa-cart-plus"></i> Ajouter au panier
+                            </button>
+                            <button class="view-details" onclick="showDetails(${product.id})">
+                                <i class="fas fa-info-circle"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        // Filtrer par catégorie
+        function filterByCategory(category) {
+            displayProducts(category);
+            document.getElementById('products').scrollIntoView({ behavior: 'smooth' });
+        }
+
+        // Ajouter au panier
+        function addToCart(productId) {
+            const product = products.find(p => p.id === productId);
+            const existingItem = cart.find(item => item.id === productId);
+
+            if (existingItem) {
+                existingItem.quantity += 10;
+            } else {
+                cart.push({ ...product, quantity: MIN_ORDER });
+            }
+
+            updateCart();
+            alert(`✅ 10 pièces de ${product.title} ajoutées au panier`);
+        }
+
+        // Mettre à jour le panier
+        function updateCart() {
+            if (cart.length === 0) {
+                cartItems.innerHTML = '<p style="text-align: center; color: #7f8c8d; padding: 20px;">Panier vide</p>';
+            } else {
+                cartItems.innerHTML = cart.map(item => `
+                    <div class="cart-item">
+                        <img src="${item.image}" alt="${item.title}" class="cart-item-image">
+                        <div class="cart-item-info">
+                            <div class="cart-item-title">${item.title}</div>
+                            <div class="cart-item-price">${item.price} DZD × ${item.quantity}</div>
+                            <div class="cart-item-quantity">
+                                <button class="quantity-btn" onclick="updateQuantity(${item.id}, ${item.quantity - 10})">-10</button>
+                                <span>${item.quantity}</span>
+                                <button class="quantity-btn" onclick="updateQuantity(${item.id}, ${item.quantity + 10})">+10</button>
+                            </div>
+                            <div class="min-order-warning">
+                                <i class="fas fa-info-circle"></i> Multiples de 10 uniquement
+                            </div>
+                        </div>
+                        <i class="fas fa-trash remove-item" onclick="removeFromCart(${item.id})"></i>
+                    </div>
+                `).join('');
+            }
+
+            const total = cart.reduce((sum, item) => sum + (item.price * item.quantity), 0);
+            cartTotal.textContent = total + ' DZD';
+            cartCount.textContent = cart.reduce((sum, item) => sum + item.quantity, 0);
+            checkoutBtn.disabled = cart.length === 0;
+        }
+
+        // Mettre à jour la quantité
+        function updateQuantity(productId, newQuantity) {
+            if (newQuantity < MIN_ORDER) {
+                removeFromCart(productId);
+            } else if (newQuantity % 10 === 0) {
+                const item = cart.find(i => i.id === productId);
+                if (item) {
+                    item.quantity = newQuantity;
+                    updateCart();
+                }
+            } else {
+                alert("La quantité doit être un multiple de 10");
+            }
+        }
+
+        // Retirer du panier
+        function removeFromCart(productId) {
+            cart = cart.filter(item => item.id !== productId);
+            updateCart();
+            alert('Produit retiré du panier');
+        }
+
+        // Afficher les détails
+        function showDetails(productId) {
+            const product = products.find(p => p.id === productId);
+            modalBody.innerHTML = `
+                <img src="${product.image}" class="modal-product-image">
+                <h2 class="modal-product-title">${product.title}</h2>
+                <div class="modal-product-price">${product.price} DZD</div>
+                <p>${product.description}</p>
+                <button class="btn" onclick="addToCart(${product.id}); closeModal();">Ajouter au panier (10 pièces)</button>
+            `;
+            modal.classList.add('active');
+        }
+
+        // Fermer les modals
+        function closeModal() { modal.classList.remove('active'); }
+        function toggleCart() { cartSidebar.classList.toggle('active'); }
+        function closeCheckoutModal() { checkoutModal.classList.remove('active'); }
+
+        // Ouvrir le modal de commande
+        function openCheckoutModal() {
+            if (cart.length === 0) {
+                alert('Panier vide!');
+                return;
+            }
+            const wilayaSelect = document.getElementById('wilaya');
+            wilayaSelect.innerHTML = '<option value="">Choisir wilaya</option>' + 
+                wilayas.map(w => `<option value="${w}">${w}</option>`).join('');
+            updateOrderSummary();
+            checkoutModal.classList.add('active');
+        }
+
+        // Mettre à jour les baladias
+        function updateBaladias() {
+            const wilaya = document.getElementById('wilaya').value;
+            const baladiaSelect = document.getElementById('baladia');
+            if (wilaya && baladiasData[wilaya]) {
+                baladiaSelect.innerHTML = '<option value="">Choisir baladia</option>' + 
+                    baladiasData[wilaya].map(b => `<option value="${b}">${b}</option>`).join('');
+            } else {
+                baladiaSelect.innerHTML = '<option value="">Choisir baladia</option>';
+            }
+        }
+
+        // Mettre à jour le résumé de la commande
+        function updateOrderSummary() {
+            const summaryDiv = document.getElementById('order-items-summary');
+            const finalTotalSpan = document.getElementById('final-total');
+            
+            if (cart.length === 0) {
+                summaryDiv.innerHTML = '<p>Aucun produit</p>';
+                finalTotalSpan.textContent = '0 DZD';
+                return;
+            }
+
+            summaryDiv.innerHTML = cart.map(item => `
+                <div class="summary-item">
+                    <span>${item.title} (${item.quantity})</span>
+                    <span>${item.price * item.quantity} DZD</span>
+                </div>
+            `).join('');
+
+            const total = cart.reduce((sum, item) => sum + (item.price * item.quantity), 0);
+            finalTotalSpan.textContent = total + ' DZD';
+        }
+
+        // Soumettre la commande
+        function submitOrder(event) {
+            event.preventDefault();
+
+            const fullname = document.getElementById('fullname').value;
+            const phone = document.getElementById('phone').value;
+            const email = document.getElementById('email').value;
+            const wilaya = document.getElementById('wilaya').value;
+            const baladia = document.getElementById('baladia').value;
+            const address = document.getElementById('address').value;
+            const deliveryMethod = document.querySelector('input[name="delivery"]:checked').value;
+            const deliveryText = deliveryMethod === 'home' ? 'Domicile' : 'Bureau';
+
+            if (!fullname || !phone || !email || !wilaya || !baladia || !address) {
+                alert('Veuillez remplir tous les champs');
+                return;
+            }
+
+            const total = cart.reduce((sum, item) => sum + (item.price * item.quantity), 0);
+            const totalItems = cart.reduce((sum, item) => sum + item.quantity, 0);
+
+            let orderDetails = "🛍️ *Nouvelle commande MNL Textiles*\n\n";
+            orderDetails += "📋 *Détails de la commande:*\n";
+            cart.forEach(item => {
+                orderDetails += `🔸 ${item.title}\n   Quantité: ${item.quantity} pièces\n   Prix: ${item.price * item.quantity} DZD\n\n`;
+            });
+            orderDetails += `📦 *Total pièces:* ${totalItems}\n`;
+            orderDetails += `💰 *Total montant:* ${total} DZD\n\n`;
+            orderDetails += `👤 *Nom:* ${fullname}\n`;
+            orderDetails += `📞 *Téléphone:* ${phone}\n`;
+            orderDetails += `📧 *Email:* ${email}\n`;
+            orderDetails += `📍 *Wilaya:* ${wilaya}\n`;
+            orderDetails += `🏘️ *Baladia:* ${baladia}\n`;
+            orderDetails += `🏠 *Adresse:* ${address}\n`;
+            orderDetails += `🚚 *Livraison:* ${deliveryText}\n\n`;
+            orderDetails += `✅ Merci d'avoir choisi MNL Textiles!`;
+
+            // Envoi par email
+            const subject = encodeURIComponent("Nouvelle commande MNL Textiles");
+            const body = encodeURIComponent(orderDetails.replace(/\*/g, ''));
+            window.open(`mailto:${STORE_INFO.email}?subject=${subject}&body=${body}`, '_blank');
+
+            // Envoi par WhatsApp
+            const whatsappMessage = encodeURIComponent(orderDetails);
+            window.open(`https://wa.me/${STORE_INFO.whatsapp}?text=${whatsappMessage}`, '_blank');
+
+            alert(`✅ Commande envoyée au magasin par email et WhatsApp!\nNous vous contacterons bientôt.`);
+
+            cart = [];
+            updateCart();
+            closeCheckoutModal();
+            document.getElementById('checkout-form').reset();
+        }
+
+        // Initialisation
+        displayProducts();
+        updateCart();
+
+        // Fermer les modals en cliquant à l'extérieur
+        window.onclick = function(event) {
+            if (event.target === modal) closeModal();
+            if (event.target === checkoutModal) closeCheckoutModal();
+        }
+    </script>
+</body>
+</html>
